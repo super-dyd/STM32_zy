@@ -24,7 +24,7 @@ uint8_t g_countdown_running = 0;
 uint32_t g_countdown_sec = 0;
 uint8_t g_countdown_exit = 0;
 
-
+uint32_t led_flash_tick = 0;
 
 // 3.OLED同步显示函数（未接屏幕时屏蔽OLED绘图，只保留串口打印）
 static void print_time_oled(void)
@@ -228,9 +228,17 @@ static void mode_countdown(void)
             g_countdown_sec--;
             printf("剩余: %d 秒\r\n", (int)g_countdown_sec);
         }
+				
+						 // ========== 新增LED频闪代码 ==========
+				if(HAL_GetTick() - led_flash_tick >= 500) // 500ms翻转一次，1秒闪一次
+				{
+						led_flash_tick = HAL_GetTick();
+						LED0_TOGGLE(); // 翻转LED0，自己换成你的LED宏
+				}
     }
     
     g_countdown_running = 0;
+		LED0(0); 
     printf("\r\n时间到！蜂鸣器响3秒\r\n");
     
     {
@@ -253,6 +261,7 @@ static void mode_countdown(void)
     }
     
     printf("\r\n计时结束，返回菜单\r\n");
+		LED0(1);
     g_mode = 3;
     print_menu();
 }
