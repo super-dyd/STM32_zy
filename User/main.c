@@ -1,0 +1,274 @@
+#include "SYSTEM/sys/sys.h"
+#include "SYSTEM/delay/delay.h"
+#include "SYSTEM/usart/usart.h"
+
+#include "exti.h"
+#include "led.h"
+#include "beep.h"
+#include "key.h"
+#include "tim.h"
+
+
+uint8_t g_mode = 3;
+
+uint8_t g_key_pressed = 0;
+uint8_t g_key_value = 0;
+
+uint8_t g_adjust_sel = 0;
+
+uint8_t g_countdown_running = 0;
+uint32_t g_countdown_sec = 0;
+uint8_t g_countdown_exit = 0;
+
+static void print_time(void)
+{
+    printf("\r\n当前时间: %02d:%02d:%02d\r\n", g_hour, g_minute, g_second);
+}
+
+static void print_menu(void)
+{
+    printf("\r\n========== 菜单 ==========\r\n");
+    printf("KEY0: 显示时间\r\n");
+    printf("KEY1: 调整时间\r\n");
+    printf("KEY2: 计时模式\r\n");
+    printf("==========================\r\n");
+    print_time();
+}
+
+static void mode_show_time(void)
+{
+    print_time();
+    delay_ms(1000);
+    g_mode = 3;
+    print_menu();
+}
+
+static void mode_adjust_time(void)
+{
+    g_adjust_sel = 0;
+    g_key_pressed = 0;
+    
+    printf("\r\n===== 调整时间 =====\r\n");
+    printf("KEY0: 减   KEY1: 切换时/分   KEY2: 加\r\n");
+    printf("WKUP: 保存并退出\r\n");
+    print_time();
+    
+    while (1)
+    {
+        if (g_key_pressed)
+        {
+            g_key_pressed = 0;
+            
+            switch (g_key_value)
+            {
+                case KEY0_PRES:
+                    if (g_adjust_sel == 0)
+                    {
+                        if (g_hour == 0)
+                            g_hour = 23;
+                        else
+                            g_hour--;
+                    }
+                    else
+                    {
+                        if (g_minute == 0)
+                            g_minute = 59;
+                        else
+                            g_minute--;
+                    }
+                    print_time();
+                    break;
+                    
+                case KEY1_PRES:
+                    g_adjust_sel = !g_adjust_sel;
+                    if (g_adjust_sel == 0)
+                        printf("\r\n当前调整: 时\r\n");
+                    else
+                        printf("\r\n当前调整: 分\r\n");
+                    break;
+                    
+                case KEY2_PRES:
+                    if (g_adjust_sel == 0)
+                    {
+                        g_hour++;
+                        if (g_hour >= 24)
+                            g_hour = 0;
+                    }
+                    else
+                    {
+                        g_minute++;
+                        if (g_minute >= 60)
+                            g_minute = 0;
+                    }
+                    print_time();
+                    break;
+                    
+                case WKUP_PRES:
+                    printf("\r\n调整完成，返回菜单\r\n");
+                    g_mode = 3;
+                    print_menu();
+                    return;
+                    
+                default:
+                    break;
+            }
+        }
+    }
+}
+
+static uint32_t parse_number_from_uart(void)
+{
+    uint16_t len;
+    uint32_t num = 0;
+    uint8_t i;
+    
+    if (g_usart_rx_sta & 0x8000)
+    {
+        len = g_usart_rx_sta & 0x3fff;
+        
+        for (i = 0; i < len; i++)
+        {
+            if (g_usart_rx_buf[i] >= '0' && g_usart_rx_buf[i] <= '9')
+            {
+                num = num * 10 + (g_usart_rx_buf[i] - '0');
+            }
+        }
+        
+        g_usart_rx_sta = 0;
+        return num;
+    }
+    
+    return 0xFFFFFFFF;
+}
+
+static void mode_countdown(void)
+{
+    uint32_t input_num;
+    uint32_t countdown_tick;
+    
+    g_key_pressed = 0;
+    g_countdown_exit = 0;
+    
+    printf("\r\n===== 计时模式 =====\r\n");
+    printf("请在串口输入倒计时秒数，按回车确认\r\n");
+    printf("WKUP: 退出返回菜单\r\n");
+    
+    g_usart_rx_sta = 0;
+    
+    while (1)
+    {
+        if (g_key_pressed)
+        {
+            g_key_pressed = 0;
+            if (g_key_value == WKUP_PRES)
+            {
+                printf("\r\n退出计时模式，返回菜单\r\n");
+                g_mode = 3;
+                print_menu();
+                return;
+            }
+        }
+        
+        input_num = parse_number_from_uart();
+        if (input_num != 0xFFFFFFFF)
+        {
+            g_countdown_sec = input_num;
+            printf("\r\n倒计时 %d 秒，开始!\r\n", (int)g_countdown_sec);
+            break;
+        }
+    }
+    
+    g_countdown_running = 1;
+    countdown_tick = HAL_GetTick();
+    
+    while (g_countdown_sec > 0)
+    {
+        if (g_key_pressed)
+        {
+            g_key_pressed = 0;
+            if (g_key_value == WKUP_PRES)
+            {
+                printf("\r\n倒计时已取消，返回菜单\r\n");
+                g_countdown_running = 0;
+                g_mode = 3;
+                print_menu();
+                return;
+            }
+        }
+        
+        if (HAL_GetTick() - countdown_tick >= 1000)
+        {
+            countdown_tick = HAL_GetTick();
+            g_countdown_sec--;
+            printf("剩余: %d 秒\r\n", (int)g_countdown_sec);
+        }
+    }
+    
+    g_countdown_running = 0;
+    printf("\r\n时间到！蜂鸣器响3秒\r\n");
+    
+    {
+        uint32_t beep_tick = HAL_GetTick();
+        BEEP(1);
+        while (HAL_GetTick() - beep_tick < 3000)
+        {
+            if (g_key_pressed)
+            {
+                g_key_pressed = 0;
+                if (g_key_value == WKUP_PRES)
+                {
+                    BEEP(0);
+                    printf("\r\n蜂鸣器已关闭\r\n");
+                    break;
+                }
+            }
+        }
+        BEEP(0);
+    }
+    
+    printf("\r\n计时结束，返回菜单\r\n");
+    g_mode = 3;
+    print_menu();
+}
+
+int main(void)
+{    
+    HAL_Init();
+    sys_stm32_clock_init(336, 8, 2, 7);
+    delay_init(168);
+    usart_init(115200);
+    led_init();
+    beep_init();
+    extix_init();
+    tim2_int_init(8399,99);
+    
+    LED0(0);
+    LED1(1);
+    
+    delay_ms(500);
+    
+    printf("\r\n\r\n===== 时钟系统启动 =====\r\n");
+    print_menu();
+    
+    while(1)  
+    {
+        switch (g_mode)
+        {
+            case 0:
+                mode_show_time();
+                break;
+                
+            case 1:
+                mode_adjust_time();
+                break;
+                
+            case 2:
+                mode_countdown();
+                break;
+                
+            case 3:
+            default:
+                break;
+        }
+    }
+}
