@@ -1,8 +1,8 @@
 #include "SYSTEM/sys/sys.h"
 #include "SYSTEM/delay/delay.h"
 #include "SYSTEM/usart/usart.h"
-// 1.新增OLED头文件
 #include "oled.h"
+#include "adc.h"
 
 #include "exti.h"
 #include "led.h"
@@ -266,6 +266,17 @@ static void mode_countdown(void)
     print_menu();
 }
 
+// 光敏ADC相关
+extern uint16_t light_adc_val;
+extern uint16_t last_light_state;
+// 暗区滞回阈值
+#define LIGHT_DARK_LOW     300
+#define LIGHT_DARK_HIGH    1000
+// 亮区滞回阈值
+#define LIGHT_BRIGHT_LOW   2500
+#define LIGHT_BRIGHT_HIGH  3000
+
+
 int main(void)
 {    
     HAL_Init();
@@ -276,7 +287,8 @@ int main(void)
     beep_init();
     extix_init();
     tim2_int_init(8399,99);
-    // 4.OLED硬件初始化（未接屏幕时注释，避免I2C卡死）
+    adc_light_init();
+    // OLED硬件初始化（未接屏幕时注释，避免I2C卡死）
     // OLED_Init();
     // OLED_Clear();
     
@@ -290,6 +302,46 @@ int main(void)
     
     while(1)  
     {
+						// ============ 新增光敏亮度检测逻辑 ============
+				// 静态变量，只初始化一次
+					static uint32_t adc_tick = 0;
+					static uint8_t last_level = 1; // 0暗 1正常 2亮
+					uint8_t now_level;
+
+					// 1秒采样一次
+					if(HAL_GetTick() - adc_tick >= 1000)
+					{
+							adc_tick = HAL_GetTick();
+							light_adc_val = get_light_adc();
+
+							// 纯根据当前亮度判断，不看上次状态
+							if(light_adc_val < 800)
+							{
+									now_level = 0;
+							}
+							else if(light_adc_val > 2000)
+							{
+									now_level = 2;
+							}
+							else
+							{
+									now_level = 1;
+							}
+
+							// 档位变化才打印
+							if(now_level != last_level)
+							{
+									last_level = now_level;
+									switch(now_level)
+									{
+											case 0: printf("天空好暗\r\n"); break;
+											case 1: printf("光线正常\r\n"); break;
+											case 2: printf("好亮\r\n"); break;
+									}
+							}
+					}
+				// ==============================================
+				
         switch (g_mode)
         {
             case 0:

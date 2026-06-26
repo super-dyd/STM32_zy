@@ -1,6 +1,6 @@
 Dependencies for Project 'fyc', Target 'Homework': (DO NOT MODIFY !)
 CompilerVersion: 6240000::V6.24::ARMCLANG
-F (..\User\main.c)(0x6A3E73AA)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/main.o -MMD)
+F (..\User\main.c)(0x6A3E8101)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/main.o -MMD)
 I (..\Driver\SYSTEM\sys\sys.h)(0x64ACF416)
 I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x64ACF416)
 I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x64ACF416)
@@ -65,6 +65,7 @@ I (..\Driver\SYSTEM\delay\delay.h)(0x6A3B9E7D)
 I (..\Driver\SYSTEM\usart\usart.h)(0x6A3BA498)
 I (..\Driver\.\SYSTEM\sys\sys.h)(0x64ACF416)
 I (..\Driver\oled.h)(0x6A3E7060)
+I (..\Driver\adc.h)(0x6A3E7BDA)
 I (..\Driver\exti.h)(0x6A3BA49A)
 I (..\Driver\led.h)(0x69F760F9)
 I (..\Driver\beep.h)(0x69F76984)
@@ -391,6 +392,67 @@ I (..\Driver\beep.h)(0x69F76984)
 I (..\Driver\key.h)(0x69F9C2EA)
 F (..\Driver\oled.c)(0x6A3E6D7A)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/oled.o -MMD)
 I (..\Driver\oled.h)(0x6A3E7060)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x64ACF416)
+I (..\User\stm32f4xx_hal_conf.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_def.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Include\core_cm4.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_exti.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_crc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cryp.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sram.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_fsmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nor.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nand.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pccard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_iwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rng.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_sdmmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_spi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_usart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_irda.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_smartcard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_usb.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hcd.h)(0x64ACF416)
+F (..\Driver\adc.c)(0x6A3E7BD0)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/adc.o -MMD)
+I (..\Driver\adc.h)(0x6A3E7BDA)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x64ACF416)
 I (..\User\stm32f4xx_hal_conf.h)(0x64ACF416)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x64ACF416)
@@ -1171,6 +1233,126 @@ I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_usb.h)(0x64ACF416)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd_ex.h)(0x64ACF416)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hcd.h)(0x64ACF416)
 F (..\Driver\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_tim_ex.c)(0x64ACF416)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/stm32f4xx_hal_tim_ex.o -MMD)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x64ACF416)
+I (..\User\stm32f4xx_hal_conf.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_def.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Include\core_cm4.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_exti.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_crc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cryp.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sram.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_fsmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nor.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nand.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pccard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_iwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rng.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_sdmmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_spi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_usart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_irda.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_smartcard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_usb.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hcd.h)(0x64ACF416)
+F (..\Driver\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc.c)(0x64ACF416)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/stm32f4xx_hal_adc.o -MMD)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x64ACF416)
+I (..\User\stm32f4xx_hal_conf.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_def.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f4xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\stm32f407xx.h)(0x64ACF416)
+I (..\Driver\CMSIS\Include\core_cm4.h)(0x64ACF416)
+I (..\Driver\CMSIS\Device\ST\STM32F4xx\Include\system_stm32f4xx.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\Legacy\stm32_hal_legacy.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_exti.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_gpio_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dma_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cortex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_adc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_adc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_can.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_crc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_cryp.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dac_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_dcmi_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_flash_ramfunc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sram.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_fsmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nor.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_nand.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pccard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hash.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2c_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_i2s_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_iwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pwr_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rng.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rtc_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_sd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_sdmmc.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_spi.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_uart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_usart.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_irda.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_smartcard.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_wwdg.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_ll_usb.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd_ex.h)(0x64ACF416)
+I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hcd.h)(0x64ACF416)
+F (..\Driver\STM32F4xx_HAL_Driver\Src\stm32f4xx_hal_adc_ex.c)(0x64ACF416)(-xc -std=c99 --target=arm-arm-none-eabi -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 -mfloat-abi=hard -c-fno-rtti -funsigned-char -fshort-enums -fshort-wchar-D__EVAL -gdwarf-4 -O0 -ffunction-sections -Wall -Wextra -Wno-packed -Wno-reserved-id-macro -Wno-unused-macros -Wno-documentation-unknown-command -Wno-documentation -Wno-license-management -Wno-parentheses-equality -Wno-reserved-identifier -I ../Driver -I ../Driver/CMSIS/Device/ST/STM32F4xx/Include -I ../Driver/CMSIS/Include -I ../Driver/STM32F4xx_HAL_Driver/Inc -I ../User -Wno-unused-parameter-I./RTE/_Homework-ID:/stm32/pack/ARM/CMSIS/6.3.0/CMSIS/Core/Include-ID:/stm32/pack/Keil/STM32F4xx_DFP/2.15.0/Drivers/CMSIS/Device/ST/STM32F4xx/Include-D__UVISION_VERSION="543" -DSTM32F407xx -D_RTE_-o ../output/stm32f4xx_hal_adc_ex.o -MMD)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal.h)(0x64ACF416)
 I (..\User\stm32f4xx_hal_conf.h)(0x64ACF416)
 I (..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_rcc.h)(0x64ACF416)
