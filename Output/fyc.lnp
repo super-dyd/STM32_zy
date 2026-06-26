@@ -5,6 +5,7 @@
 "..\output\key.o"
 "..\output\exti.o"
 "..\output\tim .o"
+"..\output\oled.o"
 "..\output\stm32f4xx_hal.o"
 "..\output\stm32f4xx_hal_gpio.o"
 "..\output\stm32f4xx_hal_rcc.o"

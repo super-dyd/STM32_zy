@@ -59,5 +59,5 @@
   ..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_pcd_ex.h \
   ..\Driver\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_hcd.h \
   ..\Driver\SYSTEM\delay\delay.h ..\Driver\SYSTEM\usart\usart.h \
-  ..\Driver\.\SYSTEM\sys\sys.h ..\Driver\exti.h ..\Driver\led.h \
-  ..\Driver\beep.h ..\Driver\key.h ..\Driver\tim.h
+  ..\Driver\.\SYSTEM\sys\sys.h ..\Driver\oled.h ..\Driver\exti.h \
+  ..\Driver\led.h ..\Driver\beep.h ..\Driver\key.h ..\Driver\tim.h

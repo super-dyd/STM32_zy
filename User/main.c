@@ -1,6 +1,8 @@
 #include "SYSTEM/sys/sys.h"
 #include "SYSTEM/delay/delay.h"
 #include "SYSTEM/usart/usart.h"
+// 1.新增OLED头文件
+#include "oled.h"
 
 #include "exti.h"
 #include "led.h"
@@ -8,6 +10,8 @@
 #include "key.h"
 #include "tim.h"
 
+// 2.新增OLED刷新全局变量
+uint32_t oled_refresh_tick = 0;
 
 uint8_t g_mode = 3;
 
@@ -20,9 +24,26 @@ uint8_t g_countdown_running = 0;
 uint32_t g_countdown_sec = 0;
 uint8_t g_countdown_exit = 0;
 
-static void print_time(void)
+
+
+// 3.OLED同步显示函数（未接屏幕时屏蔽OLED绘图，只保留串口打印）
+static void print_time_oled(void)
 {
     printf("\r\n当前时间: %02d:%02d:%02d\r\n", g_hour, g_minute, g_second);
+    /*
+    if(HAL_GetTick() - oled_refresh_tick >= 1000)
+    {
+        oled_refresh_tick = HAL_GetTick();
+        OLED_Clear();
+        OLED_ShowString(20, 10, "TIME", 16);
+        OLED_ShowNum(10, 30, g_hour, 2, 16);
+        OLED_ShowString(45, 30, ":", 16);
+        OLED_ShowNum(60, 30, g_minute, 2, 16);
+        OLED_ShowString(90, 30, ":", 16);
+        OLED_ShowNum(105, 30, g_second, 2, 16);
+        OLED_Refresh();
+    }
+    */
 }
 
 static void print_menu(void)
@@ -32,12 +53,14 @@ static void print_menu(void)
     printf("KEY1: 调整时间\r\n");
     printf("KEY2: 计时模式\r\n");
     printf("==========================\r\n");
-    print_time();
+    // 5.替换原print_time()
+    print_time_oled();
 }
 
 static void mode_show_time(void)
 {
-    print_time();
+    // 5.替换原print_time()
+    print_time_oled();
     delay_ms(1000);
     g_mode = 3;
     print_menu();
@@ -51,7 +74,8 @@ static void mode_adjust_time(void)
     printf("\r\n===== 调整时间 =====\r\n");
     printf("KEY0: 减   KEY1: 切换时/分   KEY2: 加\r\n");
     printf("WKUP: 保存并退出\r\n");
-    print_time();
+    // 5.替换原print_time()
+    print_time_oled();
     
     while (1)
     {
@@ -76,7 +100,8 @@ static void mode_adjust_time(void)
                         else
                             g_minute--;
                     }
-                    print_time();
+                    // 5.替换原print_time()
+                    print_time_oled();
                     break;
                     
                 case KEY1_PRES:
@@ -100,7 +125,8 @@ static void mode_adjust_time(void)
                         if (g_minute >= 60)
                             g_minute = 0;
                     }
-                    print_time();
+                    // 5.替换原print_time()
+                    print_time_oled();
                     break;
                     
                 case WKUP_PRES:
@@ -241,6 +267,9 @@ int main(void)
     beep_init();
     extix_init();
     tim2_int_init(8399,99);
+    // 4.OLED硬件初始化（未接屏幕时注释，避免I2C卡死）
+    // OLED_Init();
+    // OLED_Clear();
     
     LED0(0);
     LED1(1);

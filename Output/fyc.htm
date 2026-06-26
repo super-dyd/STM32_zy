@@ -3,7 +3,7 @@
 <title>Static Call Graph - [..\Output\fyc.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image ..\Output\fyc.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Fri Jun 26 19:35:22 2026
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 6240002: Last Updated: Fri Jun 26 20:28:25 2026
 <BR><P>
 <H3>Maximum Stack Usage =        324 bytes + Unknown(Functions without stacksize, Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -752,7 +752,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;_printf_char_file
 </UL>
 <BR>[Called By]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time
+<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time_oled
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mode_countdown
 <LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mode_adjust_time
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_menu
@@ -1753,9 +1753,9 @@ Local Symbols
 </H3>
 <P><STRONG><a name="[fb]"></a>print_menu</STRONG> (Thumb, 68 bytes, Stack size 8 bytes, main.o(.text.print_menu))
 <BR><BR>[Stack]<UL><LI>Max Depth = 160 + Unknown Stack Size
-<LI>Call Chain = print_menu &rArr; print_time &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
+<LI>Call Chain = print_menu &rArr; print_time_oled &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time
+<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time_oled
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -1766,10 +1766,10 @@ Local Symbols
 
 <P><STRONG><a name="[fc]"></a>mode_show_time</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, main.o(.text.mode_show_time))
 <BR><BR>[Stack]<UL><LI>Max Depth = 168 + Unknown Stack Size
-<LI>Call Chain = mode_show_time &rArr; print_menu &rArr; print_time &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
+<LI>Call Chain = mode_show_time &rArr; print_menu &rArr; print_time_oled &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;delay_ms
-<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time
+<LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time_oled
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_menu
 </UL>
 <BR>[Called By]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -1777,9 +1777,9 @@ Local Symbols
 
 <P><STRONG><a name="[fd]"></a>mode_adjust_time</STRONG> (Thumb, 430 bytes, Stack size 16 bytes, main.o(.text.mode_adjust_time))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176 + Unknown Stack Size
-<LI>Call Chain = mode_adjust_time &rArr; print_menu &rArr; print_time &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
+<LI>Call Chain = mode_adjust_time &rArr; print_menu &rArr; print_time_oled &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time
+<BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_time_oled
 <LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;print_menu
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printf
 </UL>
@@ -1788,7 +1788,7 @@ Local Symbols
 
 <P><STRONG><a name="[fe]"></a>mode_countdown</STRONG> (Thumb, 582 bytes, Stack size 24 bytes, main.o(.text.mode_countdown))
 <BR><BR>[Stack]<UL><LI>Max Depth = 184 + Unknown Stack Size
-<LI>Call Chain = mode_countdown &rArr; print_menu &rArr; print_time &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
+<LI>Call Chain = mode_countdown &rArr; print_menu &rArr; print_time_oled &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GetTick
 <LI><a href="#[f2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;HAL_GPIO_WritePin
@@ -1799,9 +1799,9 @@ Local Symbols
 <BR>[Called By]<UL><LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[ff]"></a>print_time</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, main.o(.text.print_time))
+<P><STRONG><a name="[ff]"></a>print_time_oled</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, main.o(.text.print_time_oled))
 <BR><BR>[Stack]<UL><LI>Max Depth = 152 + Unknown Stack Size
-<LI>Call Chain = print_time &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
+<LI>Call Chain = print_time_oled &rArr; printf &rArr; _printf_char_file &rArr; _printf_char_common &rArr; __printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printf
 </UL>
