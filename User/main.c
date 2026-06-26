@@ -245,7 +245,7 @@ int main(void)
     LED0(0);
     LED1(1);
     
-    delay_ms(500);
+    delay_ms(3000);
     
     printf("\r\n\r\n===== 时钟系统启动 =====\r\n");
     print_menu();
